@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pontos Turísticos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Pontos Turísticos</h1>
+
+  <div id="lista-locais"></div>
+
+  <h2>Adicionar Novo Ponto</h2>
+  <form id="form-locais">
+    <input type="text" id="nome" placeholder="Qual é o nome?" required />
+    <input type="text" id="descricao" placeholder="Qual é a descrição?" required />
+    <button type="submit">Adicionar</button>
+  </form>
+
+  <script>
+    // Função para carregar os pontos turísticos
+    async function carregarLocais() {
+      const resposta = await fetch('/api/locais');
+      const locais = await resposta.json();
+
+      const lista = document.getElementById('lista-locais');
+      lista.innerHTML = '';
+
+      locais.forEach(local => {
+        const item = document.createElement('div');
+        item.classList.add('ponto');
+        item.innerHTML = `
+          <strong>${local.nome}</strong> — ${local.descricao}
+          <button class="btn-deletar" onclick="deletarLocal(${local.id_local})">🗑️</button>
+        `;
+        lista.appendChild(item);
+      });
+    }
+
+    // Função para deletar um ponto turístico
+    async function deletarLocal(id) {
+      if (!confirm('Tem certeza que deseja excluir este ponto turístico?')) return;
+      console.log('Deletando ponto turístico com ID:', id);
+      const resposta = await fetch(`/api/locais/${id}`, {
+        method: 'DELETE'
+      });
+      
+      if (resposta.ok) {
+        carregarLocais(); // atualiza a lista 
+      console.log('Deletando ponto turístico4444 com ID:', id);
+
+      } else {
+        alert('Erro ao deletar ponto turístico.');
+      console.log('Deletando ponto turístico67445674 com ID:', id);
+      }
+
+    }
+    
+
+    // Envio do formulário para adicionar novo ponto
+    document.getElementById('form-locais').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value;
+      const descricao = document.getElementById('descricao').value;
+
+      await fetch('/api/locais', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nome, descricao })
+      });
+
+      document.getElementById('form-locais').reset();
+      carregarLocais(); // atualiza lista
+    });
+
+    // Carrega os pontos ao abrir o site
+    carregarLocais();
+  </script>
+</body>
+</html>

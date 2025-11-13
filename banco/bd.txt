@@ -1,0 +1,27 @@
+-- Criar banco de dados
+CREATE DATABASE pontos_turisticos;
+USE pontos_turisticos;
+
+-- Criar tabela de filmes/séries
+
+CREATE TABLE locais (
+    id_local INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(150) NOT NULL,
+    descricao TEXT NOT NULL,
+    id_cidade INT
+);
+
+
+-- Inserir alguns registros de exemplo
+
+INSERT INTO locais (nome, descricao) VALUES
+('Cristo Redentor', 'Estátua icônica localizada no topo do Corcovado, com vista panorâmica da cidade do Rio de Janeiro.'),
+('Pão de Açúcar', 'Formação rochosa famosa, acessível por bondinho, oferecendo vistas incríveis da Baía de Guanabara.'),
+('Torre Eiffel', 'Símbolo de Paris, construída em 1889, com mirantes e iluminação noturna espetacular.'),
+('Museu do Louvre', 'Um dos maiores museus do mundo, abriga obras como a Mona Lisa e a Vênus de Milo.'),
+('Monte Fuji', 'Montanha mais alta do Japão, considerada sagrada e muito procurada por alpinistas e turistas.'),
+('Templo Senso-ji', 'Templo budista mais antigo de Tóquio, localizado no bairro de Asakusa, com arquitetura tradicional japonesa.');
+
+SELECT * FROM locais;
+
+drop table pontos_turisticos;
